@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biz Assistant AI — бот-секретарь для малого бизнеса</title>
+  <style>
+    :root {
+      --bg: #07110f;
+      --card: rgba(255,255,255,.08);
+      --line: rgba(255,255,255,.14);
+      --text: #f3fff9;
+      --muted: #a7b9b0;
+      --green: #34f5a6;
+      --violet: #9b6cff;
+      --blue: #54c7ff;
+      --danger: #ff6b8a;
+      --shadow: 0 18px 70px rgba(0,0,0,.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 5%, rgba(52,245,166,.28), transparent 30%),
+        radial-gradient(circle at 90% 0%, rgba(155,108,255,.30), transparent 30%),
+        linear-gradient(180deg, #07110f 0%, #090b17 100%);
+      min-height: 100vh;
+    }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 32px 0 16px; }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; }
+    .logo { width:38px; height:38px; border-radius:14px; background: linear-gradient(135deg,var(--green),var(--violet)); box-shadow:0 0 35px rgba(52,245,166,.35); }
+    .pill { border:1px solid var(--line); background:rgba(255,255,255,.06); padding:9px 13px; border-radius:999px; color:var(--muted); font-size:14px; }
+    .hero { display:grid; grid-template-columns: 1.1fr .9fr; gap:28px; align-items:center; padding:42px 0 32px; }
+    h1 { font-size: clamp(38px, 7vw, 78px); line-height:.95; letter-spacing:-.06em; margin:0 0 22px; }
+    .grad { background:linear-gradient(90deg,var(--green),var(--blue),var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { font-size: clamp(18px, 2.5vw, 24px); line-height:1.45; color:#d9eee5; margin:0 0 26px; max-width:680px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 18px; border-radius:16px; text-decoration:none; font-weight:750; }
+    .btn.primary { color:#06110c; background:var(--green); box-shadow:0 10px 40px rgba(52,245,166,.25); }
+    .btn.secondary { color:var(--text); border:1px solid var(--line); background:rgba(255,255,255,.06); }
+    .phone { border:1px solid var(--line); border-radius:34px; padding:14px; background:rgba(255,255,255,.08); box-shadow:var(--shadow); max-width:390px; margin:0 auto; }
+    .screen { background:#0b1514; border-radius:26px; padding:18px; min-height:570px; border:1px solid rgba(255,255,255,.09); }
+    .topbar { display:flex; align-items:center; gap:10px; padding-bottom:18px; border-bottom:1px solid var(--line); }
+    .avatar { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,var(--green),var(--violet)); }
+    .chat { display:flex; flex-direction:column; gap:12px; margin-top:18px; }
+    .msg { padding:12px 14px; border-radius:18px; line-height:1.35; font-size:15px; }
+    .bot { background:rgba(255,255,255,.09); border-top-left-radius:6px; }
+    .user { background:linear-gradient(135deg,rgba(52,245,166,.95),rgba(84,199,255,.92)); color:#06110c; align-self:flex-end; border-top-right-radius:6px; }
+    .lead-card { margin-top:12px; border:1px solid rgba(52,245,166,.35); background:rgba(52,245,166,.08); border-radius:20px; padding:14px; }
+    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; padding:34px 0; }
+    .card { border:1px solid var(--line); background:var(--card); border-radius:24px; padding:22px; box-shadow:0 10px 40px rgba(0,0,0,.18); }
+    .card h3 { margin:0 0 10px; font-size:21px; }
+    .card p, .muted { color:var(--muted); line-height:1.5; }
+    .section-title { font-size: clamp(28px, 5vw, 48px); letter-spacing:-.04em; margin: 42px 0 18px; }
+    .steps { display:grid; gap:12px; }
+    .step { display:grid; grid-template-columns:46px 1fr; gap:14px; align-items:start; padding:16px; border:1px solid var(--line); background:rgba(255,255,255,.06); border-radius:20px; }
+    .num { display:grid; place-items:center; width:46px; height:46px; border-radius:16px; background:linear-gradient(135deg,var(--green),var(--violet)); color:#06110c; font-weight:900; }
+    .security { border-color: rgba(255,107,138,.35); background: linear-gradient(135deg, rgba(255,107,138,.09), rgba(155,108,255,.08)); }
+    footer { padding:44px 0 60px; color:var(--muted); text-align:center; }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns:1fr; padding-top:24px; }
+      .grid { grid-template-columns:1fr; }
+      .nav { align-items:flex-start; }
+      .phone { max-width:100%; }
+      .screen { min-height:auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="nav">
+      <div class="brand"><div class="logo"></div><span>Biz Assistant AI</span></div>
+      <div class="pill">Telegram-бот для заявок и поддержки 24/7</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>AI-бот, который <span class="grad">не просто отвечает</span>, а приводит заявки</h1>
+        <p class="lead">Бот-секретарь для малого бизнеса: отвечает клиентам, собирает контакты, уточняет услугу и отправляет владельцу готовую заявку в Telegram.</p>
+        <div class="actions">
+          <a class="btn primary" href="#demo">Посмотреть сценарий</a>
+          <a class="btn secondary" href="#security">Безопасность</a>
+        </div>
+      </div>
+      <div class="phone" id="demo">
+        <div class="screen">
+          <div class="topbar"><div class="avatar"></div><div><b>Студия Example</b><br><span class="muted">AI-администратор онлайн</span></div></div>
+          <div class="chat">
+            <div class="msg user">Здравствуйте! Сколько стоит стрижка и можно завтра?</div>
+            <div class="msg bot">Здравствуйте! Женская стрижка — от 1 800 ₽, мужская — от 1 200 ₽. Завтра можно, если есть свободное окно. Как вас зовут и на какое время удобно?</div>
+            <div class="msg user">Иван, @ivan, завтра после 15:00</div>
+            <div class="msg bot">Спасибо, Иван. Передал заявку администратору. Он подтвердит точное время в Telegram.</div>
+            <div class="lead-card"><b>📩 Новая заявка владельцу</b><br>Имя: Иван<br>Контакт: @ivan<br>Услуга: стрижка<br>Время: завтра после 15:00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Что умеет MVP</h2>
+    <section class="grid">
+      <div class="card"><h3>Ответы 24/7</h3><p>Клиент получает быстрый ответ по услугам, ценам, адресу, времени работы и условиям записи.</p></div>
+      <div class="card"><h3>Сбор заявок</h3><p>Бот аккуратно уточняет имя, контакт, услугу, удобное время и комментарий.</p></div>
+      <div class="card"><h3>Уведомления владельцу</h3><p>Готовая заявка сразу приходит владельцу или администратору в Telegram.</p></div>
+    </section>
+
+    <h2 class="section-title">Как это работает</h2>
+    <section class="steps">
+      <div class="step"><div class="num">1</div><div><b>Настраиваем бизнес-профиль</b><br><span class="muted">Услуги, цены, адрес, контакты, FAQ и правила общения.</span></div></div>
+      <div class="step"><div class="num">2</div><div><b>Клиент пишет боту</b><br><span class="muted">Бот отвечает простым человеческим языком и ведёт к заявке.</span></div></div>
+      <div class="step"><div class="num">3</div><div><b>Владелец получает лид</b><br><span class="muted">Без таблиц и сложной CRM на старте — всё в Telegram.</span></div></div>
+    </section>
+
+    <h2 class="section-title" id="security">Безопасность заложена сразу</h2>
+    <section class="grid">
+      <div class="card security"><h3>Антиспам</h3><p>Лимиты сообщений в минуту и в день, ограничение длины текста, бан-лист.</p></div>
+      <div class="card security"><h3>Контроль расходов</h3><p>Лимит AI-запросов на пользователя, короткий контекст, ограничение max tokens.</p></div>
+      <div class="card security"><h3>Защита админки</h3><p>Команды владельца доступны только Telegram ID из allowlist. Секреты не попадают в GitHub.</p></div>
+    </section>
+  </main>
+
+  <footer class="wrap">Biz Assistant AI · MVP для быстрого запуска и первых продаж</footer>
+</body>
+</html>
